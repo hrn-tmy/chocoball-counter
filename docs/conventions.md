@@ -23,7 +23,7 @@
 
 ### スタイル
 
-- CSS Modules または Tailwind CSS を使用する
+- Tailwind CSS を使用する
 - インラインスタイルは原則使わない
 - デザイントークン（カラー等）は CSS 変数で管理する
 
@@ -46,6 +46,7 @@
 
 - エラーは `fmt.Errorf("...: %w", err)` でラップして呼び出し元に伝搬させる
 - `panic` は使用しない。ハンドラー内では使わない
+- ログは `log/slog` を使用する。500 エラー時は `slog.Error`、起動情報は `slog.Info` で出力する
 - API レスポンスの JSON は `camelCase`（フロントと合わせる）
 
 ### 命名
